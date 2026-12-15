@@ -154,6 +154,14 @@ footer .wrap{display:grid;gap:10px}
 .vbox{max-width:820px;margin:36px auto 0;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
 .vbox video{display:block;width:100%;height:auto;aspect-ratio:800/596;background:#000}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1160061809992703');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1160061809992703&ev=PageView&noscript=1" alt=""></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <div class="topbar">🚚 Envio para todo o Brasil · Pagamento 100% seguro</div>
@@ -286,7 +294,7 @@ footer .wrap{display:grid;gap:10px}
 </main>
 
 <footer><div class="wrap">
-  <div><b style="color:var(--ink)">Estalo Real</b> · CNPJ 00.000.000/0001-00 · contato@seudominio.com.br</div>
+  <div><b style="color:var(--ink)">Estalo Real</b></div>
   <div>Produto vendido como brinquedo de estalo (espoletas). Não é arma de fogo e não deve ser usado para intimidar ou simular crimes. Imagens meramente ilustrativas.</div>
   <div>© 2026 Estalo Real. Todos os direitos reservados.</div>
 </div></footer>
@@ -314,6 +322,12 @@ var src2 = document.getElementById("img2").src;
 all(".js-img2", function(e){ e.src = src2; });
 document.getElementById("buy-single").href = CHECKOUT_URL_SINGLE;
 document.getElementById("buy-kit").href = CHECKOUT_URL_KIT;
+document.getElementById("buy-single").addEventListener("click", function(){
+  if (window.fbq) fbq("track", "AddToCart", {content_name: "Revólver + 1 cartela", value: PRICE, currency: "BRL"});
+});
+document.getElementById("buy-kit").addEventListener("click", function(){
+  if (window.fbq) fbq("track", "AddToCart", {content_name: "Revólver + 1 cartela extra", value: KIT_PRICE, currency: "BRL"});
+});
 
 (function(){
   var tr=document.getElementById("track"), sl=tr.children, dots=document.getElementById("dots"), cur=0;
